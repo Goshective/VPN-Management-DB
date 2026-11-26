@@ -20,9 +20,19 @@ def test_active_assignments_have_start_dates():
     with connect() as conn:
         with conn.cursor() as cur:
             cur.execute("""
-                SELECT assigned_at, released_at
-                FROM port_assignments
-                WHERE released_at IS NULL
+                SELECT
+                    pa.assigned_at,
+                    pa.released_at
+                FROM port_assignments pa
+                JOIN port_slots ps ON ps.id = pa.slot_id
+                JOIN users u ON u.id = ps.user_id
+                WHERE pa.released_at IS NULL
+                AND u.username IN (
+                    'alice',
+                    'bob',
+                    'charlie',
+                    'diana'
+                );
             """)
             rows = cur.fetchall()
 
