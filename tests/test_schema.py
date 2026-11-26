@@ -22,20 +22,20 @@ def test_required_tables_exist():
                 assert cur.fetchone()[0] is not None
 
 
-def test_server_rotation_days_positive():
+def test_server_capacity_positive():
     with connect() as conn:
         with conn.cursor() as cur:
             with pytest.raises(errors.CheckViolation):
                 cur.execute("""
                     INSERT INTO servers (
                         name, provider, region,
-                        rotation_days,
                         capacity_bytes_hour,
                         max_active_ports
                     )
                     VALUES (
-                        'invalid-test-server', 'Test', 'Test',
-                        -1, 1000, 10
+                        'invalid-test-server',
+                        'Test', 'Test',
+                        -1000, 10
                     )
                 """)
 

@@ -40,4 +40,4 @@ python scripts/check_connection.py
 
 ## Project status
 
-Phase 1 — initial repository and database connection.
+Phase 1 - initial repository and database connection.

@@ -15,15 +15,15 @@ INSERT INTO servers (
     name,
     provider,
     region,
-    rotation_days,
     capacity_bytes_hour,
     max_active_ports
 )
 VALUES
-    ('nl-01', 'Hetzner', 'NL', 7, 107374182400, 500),
-    ('de-01', 'Hetzner', 'DE', 14, 214748364800, 1000),
-    ('fi-01', 'ExampleHost', 'FI', 30, 53687091200, 250)
+    ('nl-01', 'Hetzner', 'NL', 107374182400, 500),
+    ('de-01', 'Hetzner', 'DE', 214748364800, 1000),
+    ('fi-01', 'ExampleHost', 'FI', 53687091200, 250)
 ON CONFLICT (name) DO NOTHING;
+
 
 -- Documentation-only IP addresses (RFC 5737)
 
